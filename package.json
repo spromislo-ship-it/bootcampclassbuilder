@@ -1,0 +1,6 @@
+{
+  "name": "bootcamp-class-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static bootcamp class builder for 16-station group training circuits."
+}

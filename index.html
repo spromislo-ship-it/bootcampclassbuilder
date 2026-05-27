@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootcamp Class Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="title-block">
+        <p class="eyebrow">32-person bootcamp programmer</p>
+        <h1>Class Builder</h1>
+      </div>
+      <div class="format-strip" aria-label="Class format">
+        <div>
+          <strong>16</strong>
+          <span>stations</span>
+        </div>
+        <div>
+          <strong>2</strong>
+          <span>people each</span>
+        </div>
+        <div>
+          <strong>40/15</strong>
+          <span>x 2 rounds</span>
+        </div>
+        <div>
+          <strong>20/15</strong>
+          <span>final round</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="control-panel" aria-label="Class controls">
+        <section class="tool-section">
+          <h2>Class Setup</h2>
+          <label for="className">Class name</label>
+          <input id="className" type="text" value="Bootcamp Circuit">
+
+          <label for="focus">Training focus</label>
+          <select id="focus">
+            <option value="full">Full body</option>
+            <option value="conditioning">Conditioning</option>
+            <option value="strength">Strength</option>
+            <option value="lower">Lower body</option>
+            <option value="upper">Upper body</option>
+            <option value="core">Core and cardio</option>
+            <option value="low">Low impact</option>
+          </select>
+
+          <label for="intensity">Intensity</label>
+          <select id="intensity">
+            <option value="balanced">Balanced</option>
+            <option value="hard">Hard</option>
+            <option value="moderate">Moderate</option>
+            <option value="low">Lower impact</option>
+          </select>
+
+          <label for="mix">Equipment mix</label>
+          <select id="mix">
+            <option value="balanced">Balanced floor and equipment</option>
+            <option value="equipment">Use more equipment</option>
+            <option value="floor">Use more floor work</option>
+          </select>
+        </section>
+
+        <section class="tool-section">
+          <h2>Equipment Available</h2>
+          <div class="equipment-grid">
+            <label><input type="checkbox" data-equipment="skiErg" checked> 2 ski ergs</label>
+            <label><input type="checkbox" data-equipment="battleRope" checked> 2 battle ropes</label>
+            <label><input type="checkbox" data-equipment="bosu" checked> 4 BOSU balls</label>
+            <label><input type="checkbox" data-equipment="slamBall" checked> Slam balls, 10/15/20</label>
+            <label><input type="checkbox" data-equipment="medBall" checked> Large med balls, 10/15/20</label>
+            <label><input type="checkbox" data-equipment="dumbbell" checked> Dumbbells, 3-50</label>
+            <label><input type="checkbox" data-equipment="kettlebell" checked> Kettlebells, 20/30/40/50</label>
+            <label><input type="checkbox" data-equipment="floor" checked> Floor or bodyweight</label>
+          </div>
+        </section>
+
+        <section class="tool-section">
+          <h2>Coach Notes</h2>
+          <textarea id="coachNotes" rows="5" placeholder="Add warmup focus, injuries to consider, or theme for the day."></textarea>
+        </section>
+
+        <div class="action-stack">
+          <button id="generateBtn" class="primary-action" type="button">Generate Class</button>
+          <button id="copyBtn" type="button">Copy Plan</button>
+          <button id="printBtn" type="button">Print</button>
+        </div>
+        <p id="copyStatus" class="status-message" aria-live="polite"></p>
+      </aside>
+
+      <section class="planner" aria-label="Generated class plan">
+        <div class="planner-top">
+          <div>
+            <p class="eyebrow">Main circuit</p>
+            <h2 id="planTitle">Bootcamp Circuit</h2>
+          </div>
+          <div class="time-summary" id="timeSummary"></div>
+        </div>
+
+        <div class="station-map" id="stationMap" aria-label="Station map"></div>
+
+        <div class="plan-support">
+          <div>
+            <h3>Format</h3>
+            <p>Two athletes per station. Complete every station at 40 seconds on and 15 seconds off for two full rounds, then run one final round at 20 seconds on and 15 seconds off.</p>
+          </div>
+          <div>
+            <h3>Flow</h3>
+            <p id="flowNote">Alternates lower, upper, core, power, and conditioning so the room keeps moving without burying one muscle group.</p>
+          </div>
+        </div>
+
+        <div class="station-list" id="stationList"></div>
+      </section>
+    </main>
+  </body>
+</html>
